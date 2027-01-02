@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quilt shopping list</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Quilt shopping list</title>
 <meta name="claude:search" content="A phone app with shopping lists for quilts. Add the file that Stitch Quick makes for a quilt and see its picture, its size, every fabric colour with how much to buy, and the backing, batting and other supplies. Choose the block size and the fabric width, tap a colour to fill the screen with it, and tick what is bought. Navy, gold and cream.">
-<meta name="theme-color" content="#21405a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Quilt list">
+<meta name="theme-color" content="#21405a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Quilt list">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lato:wght@400;700&display=swap">
 <style>
-:root{--navy:#21405a;--gold:#b8964f;--cream:#fbf8f2;--line:#ddd3bf;--ink:#22303c;--quiet:#5d6670}
+:root{--navy:#21405a;--gold:#b8964f;--cream:#fbf8f2;--line:#ddd3bf;--ink:#22303c;--quiet:#5d6670;--bar:env(safe-area-inset-top,0px)}
+/* The clock of the phone stands on navy, and what scrolls goes under it. iOS blurs a little below the clock too, so on the Home Screen the title stands lower. */
+body::before{content:'';position:fixed;inset:0 0 auto;height:var(--bar);background:var(--navy);z-index:3}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.4 Lato,system-ui,sans-serif;color-scheme:light;overflow-x:clip}
-main{max-width:640px;margin:auto;padding:0 16px 60px}
-header{background:var(--navy);color:#fff;padding:12px 16px 14px;border-bottom:2px solid var(--gold)}
+@media(display-mode:standalone){header{padding-top:calc(var(--bar) + 36px)}}
+main{max-width:640px;margin:auto;padding:0 16px calc(60px + env(safe-area-inset-bottom,0px))}
+header{background:var(--navy);color:#fff;padding:calc(var(--bar) + 12px) max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));border-bottom:2px solid var(--gold)}
 header>div{max-width:608px;margin:auto}
 h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.05;margin:0;overflow-wrap:anywhere}
 h1{font-size:34px}h2{font-size:27px;color:var(--navy);margin:26px 0 6px}
@@ -18,7 +21,7 @@ header p{margin:6px 0 0;font-size:16px}
 button,.file{font:inherit;color:inherit;cursor:pointer}
 #back{border:0;background:transparent;color:#fff;min-height:44px;padding:0 12px 0 0;font-weight:700}
 #pic{display:block;width:100%;max-width:420px;margin:16px auto 6px}
-.top{position:sticky;top:0;z-index:2;background:var(--cream);border-bottom:1px solid var(--line);margin:0 -16px;padding:8px 16px}
+.top{position:sticky;top:var(--bar);z-index:2;background:var(--cream);border-bottom:1px solid var(--line);margin:0 -16px;padding:8px 16px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}.seg span{width:56px;font-size:14px;color:var(--quiet)}
 .seg button{flex:1 1 auto;min-height:44px;padding:0 8px;border:1px solid var(--navy);border-radius:8px;background:#fff;font-weight:700;font-size:16px}
 .seg button[aria-pressed=true]{background:var(--navy);color:#fff}
